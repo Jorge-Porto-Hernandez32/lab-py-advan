@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-mendel
+#SBATCH -J reduc
+#SBATCH -D /home/alumno10/lab-py-advan
+#SBATCH -o Reduc-%j.out
+#SBATCH -e Reduc-%j.err
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=16G
+
+#Guardo las salidas, y también los posibles errores. --cpus-per-task=8 es el valor por defecto, pero como la línea de comandos
+#de sbatch y sus opciones va a tener prioridad, podemos modificar cuantos núcleos queremos.
+
+module load anaconda/2025.06
+echo "Núcleos=$SLURM_CPUS_PER_TASK Value=10**8"
+time ipython reduc-operation-array-par-alumno10.ipynb -- 100000000
+
+module unload anaconda/2025.06
+
+#Cargamos el módulo, hacemos un print en la consola que indica cuantos núcleos se han usado para el valor 10**8. Luego medimos
+#el tiempo con time para el valor de 100000000. Por último, descargamos el módulo.  
