@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-mendel
+#SBATCH -J GC
+#SBATCH -D /home/alumno10/lab-py-advan
+#SBATCH -o GC-%j.out 
+#SBATCH -e GC-%j.err
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=16G
+
+module load anaconda/2025.06 
+echo "Cola=hpc-bio-mendel Nucleos=$SLURM_CPUS_PER_TASK N=20000 LENGTH=3000"
+time ipython GC_content-par-solution-alumno10.ipynb -- 20000 3000
+
+module unload anaconda/2025.06
+
